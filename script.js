@@ -1,4 +1,6 @@
-//pull largest container
+//pull largest container and body
+const body = document.querySelector('body');
+body.classList.add('body')
 const calculator = document.getElementById('calculator');
 //making display
 const display = document.createElement('div');
@@ -6,7 +8,7 @@ display.classList.add('display');
 calculator.appendChild(display);
 //making delete box
 const deleteBox = document.createElement('div');
-deleteBox.classList.add('deleteBox');
+deleteBox.classList.add('numberRows');
 calculator.appendChild(deleteBox);
 //make delete buttons
 const makeDeleteBtns = function () {
@@ -17,7 +19,7 @@ const makeDeleteBtns = function () {
             deleteBox.appendChild(clearBtn);
         } else {
             const backSpaceBtn = document.createElement('button');
-            backSpaceBtn.id = 'backSpaceBtn';
+            backSpaceBtn.id = 'backspaceBtn';
             deleteBox.appendChild(backSpaceBtn);
         }
 };}
@@ -67,13 +69,19 @@ const btnAdd = document.getElementById('add');
 const btnSubtract = document.getElementById('subtract');
 const btnEqual = document.getElementById('equal');
 const btnDecimal = document.getElementById('decimal');
-
+//reintroduce created rows
 const rowOne = document.getElementById('row7-/');
 const rowTwo = document.getElementById('row4-*');
 const rowThree = document.getElementById('row1--');
 const rowFour = document.getElementById('row.-+');
-
+//append correct buttons to rows
 rowOne.append(btn7, btn8, btn9, btnDivide);
 rowTwo.append(btn4, btn5, btn6, btnMultiply);
 rowThree.append(btn1, btn2, btn3, btnSubtract);
 rowFour.append(btnDecimal, btn0, btnEqual, btnAdd);
+
+
+display.textContent = 'Hello World!';
+clearBtn.textContent = 'C';
+backspaceBtn.textContent = '\u2190';
+
