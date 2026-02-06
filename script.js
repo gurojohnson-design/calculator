@@ -79,9 +79,63 @@ rowOne.append(btn7, btn8, btn9, btnDivide);
 rowTwo.append(btn4, btn5, btn6, btnMultiply);
 rowThree.append(btn1, btn2, btn3, btnSubtract);
 rowFour.append(btnDecimal, btn0, btnEqual, btnAdd);
-
-
-display.textContent = 'Hello World!';
+//text for delete buttons
 clearBtn.textContent = 'C';
 backspaceBtn.textContent = '\u2190';
+//dummy text for now
+display.textContent = '';
 
+
+//write functions for each math equation to be called by operate()
+function add(a, b) {
+    return a + b;
+};
+function substract(a, b) {
+    return a - b;
+};
+function divide(a, b) {
+    return a / b;
+};
+function multiply(a, b) {
+    return a * b;
+};
+
+//define variables
+let a;
+let b;
+let operator;
+//update text field on click
+const numberBtns = document.querySelectorAll('.number');
+numberBtns.forEach(button => {
+    button.addEventListener('click', (event) => {
+        display.textContent += `${event.target.textContent}`;
+    });
+});
+
+//click = transfer string to array, assign numbers and operators to variable 'a, b, operator', call relevent math function, return result
+function operate() {
+    let arr = display.textContent.split(' ');
+    display.textContent = ' ';
+    let stringA = arr[0];
+    let a = Number(stringA);
+    let operator = arr[1];
+    let stringB = arr[2];
+    let b = Number(stringB);
+    if (operator == '+') {
+        display.textContent = add(a, b);
+    } else if (operator == '-') {
+        display.textContent = substract(a, b);
+    } else if (operator == '/') {
+        if (b == 0) {
+            display.textContent = 'Cannot divide by 0 numbnuts'
+        } else {
+        display.textContent = divide(a, b)};
+    } else if (operator == '*') {
+        display.textContent = multiply(a, b);
+    };
+    console.log(arr);
+}
+clearBtn.addEventListener('click', () => {
+    display.textContent= ''});
+
+btnEqual.addEventListener('click', () => operate());
