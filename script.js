@@ -103,6 +103,17 @@ function multiply(a, b) {
 let a;
 let b;
 let operator;
+//make two boxes for waterfalling equations in display
+const topBox = document.createElement('div');
+topBox.id = 'topBox';
+const bottomBox = document.createElement('div');
+bottomBox.id = 'bottomBox';
+display.appendChild(topBox);
+display.appendChild(bottomBox);
+//display text for now
+topBox.textContent = '';
+bottomBox.textContent = '';
+
 //update text field on click
 const numberBtns = document.querySelectorAll('.number');
 numberBtns.forEach(button => {
@@ -110,28 +121,38 @@ numberBtns.forEach(button => {
         bottomBox.textContent += `${event.target.textContent}`;
     });
 });
-
+//clicking operator moves values and checks to run function. clears for next number to be typed
+const operatorBtns = document.querySelectorAll('.operator');
+operatorBtns.forEach(button => {
+    button.addEventListener('click', (event) => {
+        topBox.textContent += `${bottomBox.textContent}`;
+        let topArr = topBox.textContent.split(' ');
+            if(topArr.length === 3) {
+                topBox.textContent = operate() + `${event.target.textContent}`;
+            } else {topBox.textContent = bottomBox.textContent + `${event.target.textContent}`};
+        bottomBox.textContent = '';
+    });
+});
 //click = transfer string to array, assign numbers and operators to variable 'a, b, operator', call relevent math function, return result
 function operate() {
-    let arr = bottomBox.textContent.split(' ');
-    topBox.textContent += `${bottomBox.textContent} = `;
-    bottomBox.textContent = '';
+    let arr = topBox.textContent.split(' ');
+    console.log(arr);
     let stringA = arr[0];
     let a = Number(stringA);
     let operator = arr[1];
     let stringB = arr[2];
     let b = Number(stringB);
     if (operator == '+') {
-        topBox.textContent += add(a, b);
+        return add(a, b);
     } else if (operator == '-') {
-        topBox.textContent += substract(a, b);
+        return substract(a, b);
     } else if (operator == '/') {
         if (b == 0) {
-            topBox.textContent = 'Can\'t divide by 0 numbnuts'
+            return ('Can\'t divide by 0 numbnuts');
         } else {
-        topBox.textContent += divide(a, b)};
+        return divide(a, b)};
     } else if (operator == 'x') {
-        topBox.textContent += multiply(a, b);
+        return multiply(a, b);
     };
 }
 //get clear button to work and backspace
@@ -144,21 +165,11 @@ backspaceBtn.addEventListener('click', () => {
 btnEqual.addEventListener('click', () => {
     if (!bottomBox.textContent) {
         return 0;
-    }
-    topBox.textContent = '';
-    operate();}
-);
+    } else {topBox.textContent += `${bottomBox.textContent}`;
+    } topBox.textContent = operate();
+    bottomBox.textContent = '';
+});
 
-//make two boxes for waterfalling equations in display
-const topBox = document.createElement('div');
-topBox.id = 'topBox';
-const bottomBox = document.createElement('div');
-bottomBox.id = 'bottomBox';
-display.appendChild(topBox);
-display.appendChild(bottomBox);
-//display text for now
-topBox.textContent = '';
-bottomBox.textContent = '';
 
 /*
 first number goes in bottom box
@@ -167,7 +178,7 @@ operator moves the number up - checks if can calculate (string === 3) - if yes -
 
 if bottom box empty - no operator or equals
 
-equals moves number up and calculates
+equals moves number up and checks if can calculate or calculates
 
 clear clears both boxes
 
