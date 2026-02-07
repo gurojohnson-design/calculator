@@ -149,10 +149,6 @@ btnEqual.addEventListener('click', () => {
     operate();}
 );
 
-
-//need to erase display between calculations
-//maybe two <p> in display works so one can hold previous value and other can be cleared and hold new function
-
 //make two boxes for waterfalling equations in display
 const topBox = document.createElement('div');
 topBox.id = 'topBox';
