@@ -31,7 +31,7 @@ body {
     align-items: center;
     padding: 12px;
     box-sizing: border-box;
-    background-color: lightgray;
+    background-color: rgb(100, 52, 52);
     border-radius: 20px;
 }
 
@@ -39,15 +39,36 @@ body {
     width: 100%;
     height: 70px;
     display: flex;
+    flex-direction: column;
     justify-content: right;
     align-items: center;
     margin-bottom: 10px;
     border-radius: 20px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#topBox {
+    display: flex;
+    justify-content: right;
+    width: 100%;
+    height: 50%;
+    align-items: end;
+    padding-right: 25px;
+    font-size: 12pt;
+}
+
+#bottomBox {
+    display: flex;
+    justify-content: right;
+    width: 100%;
+    height: 50%;
+    padding-right: 25px;
 
 }
 
 .display, button {
-    background-color: bisque;
+    background-color: rgb(84, 162, 117);
     border: 1px, solid, black;
 }
 
@@ -55,11 +76,12 @@ body {
     display: flex;
     justify-content: space-around;
     width: 100%;
+    gap: 10px;
 }
 
 button {
     min-height: 60px;
-    margin: 10px;
+    margin: 10px 0px;
     border-radius: 20px;
     flex: 1;
     font-size: 16pt;
@@ -68,3 +90,8 @@ button {
 #backspaceBtn {
     font-size: 22pt;
 }
+
+#divide, #multiply, #subtract, #add, #equal {
+    background-color: rgb(32, 79, 32);
+}
+
