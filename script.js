@@ -86,17 +86,18 @@ backspaceBtn.textContent = '\u2190';
 
 
 //write functions for each math equation to be called by operate()
+//also round them reasonably
 function add(a, b) {
-    return (Math.floor((a + b) * 100) / 100);
+    return (Math.floor((a + b) * 10000000) / 10000000);
 };
 function substract(a, b) {
-    return (Math.floor((a - b) * 100) / 100);
+    return (Math.floor((a - b) * 10000000) / 10000000);
 };
 function divide(a, b) {
-    return (Math.floor((a / b) * 100) / 100);
+    return (Math.floor((a / b) * 10000000) / 10000000);
 };
 function multiply(a, b) {
-    return (Math.floor((a * b) * 100) / 100);
+    return (Math.floor((a * b) * 10000000) / 10000000);
 };
 
 //define variables
@@ -162,6 +163,7 @@ clearBtn.addEventListener('click', () => {
 backspaceBtn.addEventListener('click', () => {
     bottomBox.textContent = bottomBox.textContent.slice(0, -1);
 })
+//get equal button working
 btnEqual.addEventListener('click', () => {
     if (!bottomBox.textContent) {
         return 0;
@@ -169,7 +171,12 @@ btnEqual.addEventListener('click', () => {
     } topBox.textContent = operate();
     bottomBox.textContent = '';
 });
-
+//don't let user punch in multiple decimals
+btnDecimal.addEventListener('click', (event) => {
+    if (!bottomBox.textContent.includes('.')) {
+        bottomBox.textContent += `${event.target.textContent}`;
+    }
+});
 
 /*
 first number goes in bottom box
@@ -190,4 +197,7 @@ else nothing
 next number goes in bottom box 
 hit equals bumps second number up and calculates
 also an if statement on operator buttons to run the calculation if able based on text content of upper box
+
+
+if string includes . and no operator no . if string includes
 */
