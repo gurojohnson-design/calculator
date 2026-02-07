@@ -21,6 +21,7 @@ body {
     flex-direction: column;
     min-height: 350px;
     font-size: 16pt;
+    background-color: skyblue;
 }
 #calculator {
     border: 1px, solid, black;
@@ -31,7 +32,7 @@ body {
     align-items: center;
     padding: 12px;
     box-sizing: border-box;
-    background-color: rgb(100, 52, 52);
+    background-color: rgb(71, 38, 14, 1);
     border-radius: 20px;
 }
 
@@ -46,6 +47,9 @@ body {
     border-radius: 20px;
     margin-left: 10px;
     margin-right: 10px;
+    background-color: rgb(84, 162, 117);
+    border: 1px, solid, black;
+
 }
 
 #topBox {
@@ -67,11 +71,6 @@ body {
 
 }
 
-.display, button {
-    background-color: rgb(84, 162, 117);
-    border: 1px, solid, black;
-}
-
 .numberRows {
     display: flex;
     justify-content: space-around;
@@ -85,6 +84,10 @@ button {
     border-radius: 20px;
     flex: 1;
     font-size: 16pt;
+    border: 1px, solid, black;
+    background-color: rgb(32, 79, 32);
+
+
 }
 
 #backspaceBtn {
@@ -92,6 +95,7 @@ button {
 }
 
 #divide, #multiply, #subtract, #add, #equal {
-    background-color: rgb(32, 79, 32);
+    background-color: rgb(84, 162, 117);
+
 }
 
